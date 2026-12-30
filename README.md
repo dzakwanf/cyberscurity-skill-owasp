@@ -1,85 +1,108 @@
-# OWASP Cheat Sheet Series dan Google Technical Writing Skills untuk Antigravity
+<div align="center">
 
-Repositori ini menyediakan paket skill siap pakai untuk Antigravity. Anda dapat memasang seluruh paket sekaligus atau memilih skill tertentu sesuai kebutuhan proyek.
+# OWASP Cheat Sheet Series & Google Tech Writing Skills
 
-## Audiens dan Cakupan
+**Production-ready [Antigravity](https://antigravity.google) skills for application security reviews, vulnerability remediation, and clear technical documentation.**
 
-Dokumentasi ini ditujukan untuk pengembang perangkat lunak dan tim keamanan aplikasi yang menggunakan Antigravity.
+[![Antigravity Skills](https://img.shields.io/badge/Antigravity_Skills-140-2563EB?style=for-the-badge)](./.agents/skills)
+[![OWASP Cheat Sheets](https://img.shields.io/badge/OWASP_Cheat_Sheets-146-0F172A?style=for-the-badge&logo=owasp&logoColor=white)](https://cheatsheetseries.owasp.org/)
+[![Google Tech Writing](https://img.shields.io/badge/Google-Tech_Writing-34A853?style=for-the-badge&logo=google&logoColor=white)](https://developers.google.com/tech-writing)
+[![Installer](https://img.shields.io/badge/Installer-Bash_One--Liner-4B5563?style=for-the-badge&logo=gnubash&logoColor=white)](./install.sh)
 
-Repositori ini mencakup tiga jenis skill:
+</div>
 
-- **138 skill OWASP per topik** dari [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) (*Open Worldwide Application Security Project*). Setiap folder berisi file `SKILL.md` dan salinan referensi Markdown mandiri.
-- **1 skill master (`owasp-cheatsheets`)** yang memuat seluruh 146 cheat sheet OWASP, indeks standar keamanan, skrip pencarian lokal, dan skrip sinkronisasi.
-- **1 skill penulisan teknis (`google-tech-writing`)** yang merangkum panduan [Google Developers Technical Writing](https://developers.google.com/tech-writing).
+---
 
-Repositori ini tidak mencakup konfigurasi Model Context Protocol (MCP) atau *hooks*.
+## Audience & Scope
 
-## Prasyarat
+This repository is built for software engineers, security engineers, and technical contributors who use Antigravity.
 
-- **Bash** untuk menjalankan skrip [`install.sh`](./install.sh).
-- **Python 3** (opsional) jika Anda ingin menjalankan skrip pencarian lokal, sinkronisasi, atau regenerasi skill.
-- **curl dan tar** (opsional) hanya jika Anda memasang skill langsung dari arsip jarak jauh tanpa melakukan `git clone`.
+It bundles three skill packages:
 
-## Mulai Cepat
+- **138 standalone OWASP skills** — one skill per topic from the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) (*Open Worldwide Application Security Project*), each containing a `SKILL.md` and a local Markdown reference.
+- **1 master skill (`owasp-cheatsheets`)** — a single lightweight entry point with all 146 cheat sheets, security standard indexes, a local search script, and a sync script.
+- **1 technical writing skill (`google-tech-writing`)** — distilled guidance from [Google Developers Technical Writing](https://developers.google.com/tech-writing) for documentation, error messages, code samples, and accessibility.
 
-1. Clone repositori dan masuk ke direktori proyek:
+This repository does **not** include Model Context Protocol (MCP) servers or lifecycle hooks.
 
-   ```bash
-   git clone https://github.com/dzakwanf/cyberscurity-skill-owasp.git
-   cd cyberscurity-skill-owasp
-   chmod +x install.sh
-   ```
+## Prerequisites
 
-2. Pilih salah satu mode instalasi berikut:
+- **Bash** to run [`install.sh`](./install.sh).
+- **curl and tar** for remote one-liner installs without cloning.
+- **Python 3** (optional) for local search, upstream sync, and skill regeneration.
 
-   - **Pasang skill master saja** (direkomendasikan untuk menghemat *context window* agent):
+## Quick Start
 
-     ```bash
-     ./install.sh --master-only
-     ```
+### One-Liner Install (Recommended)
 
-   - **Pasang skill tertentu ke sebuah proyek** (`<DIR>/.agents/skills/`):
-
-     ```bash
-     ./install.sh --project /path/to/my-app --only authorization,sql-injection-prevention,google-tech-writing
-     ```
-
-   - **Pasang semua skill secara global** (`~/.gemini/config/skills/`):
-
-     ```bash
-     ./install.sh
-     ```
-
-3. Antigravity otomatis menemukan skill yang terpasang dari direktori berikut:
-
-   - **Global**: `~/.gemini/config/skills/`
-   - **Proyek**: `<repo>/.agents/skills/`
-
-### Instalasi Jarak Jauh (Opsional)
-
-Setelah repositori ini berada di GitHub, pengguna dapat memasang skill tanpa melakukan `git clone`:
+Install the compact **master skill** globally into `~/.gemini/config/skills/` to keep your agent's context window light:
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/dzakwanf/cyberscurity-skill-owasp/main/install.sh" | bash -s -- --master-only
 ```
 
-## Referensi Opsi `install.sh`
+Install specific skills into a project's `.agents/skills/` directory:
 
-| Opsi | Perilaku |
+```bash
+curl -fsSL "https://raw.githubusercontent.com/dzakwanf/cyberscurity-skill-owasp/main/install.sh" | bash -s -- \
+  --project /path/to/my-app \
+  --only authorization,sql-injection-prevention,docker-security,google-tech-writing
+```
+
+Install all 140 skills globally:
+
+```bash
+curl -fsSL "https://raw.githubusercontent.com/dzakwanf/cyberscurity-skill-owasp/main/install.sh" | bash
+```
+
+### Local Clone Install
+
+```bash
+git clone https://github.com/dzakwanf/cyberscurity-skill-owasp.git
+cd cyberscurity-skill-owasp
+chmod +x install.sh
+
+./install.sh --master-only
+```
+
+> **Note:** Antigravity automatically discovers skills from `~/.gemini/config/skills/` (global) and `<repo>/.agents/skills/` (per project).
+
+## Usage & Example Prompts
+
+Antigravity uses **progressive disclosure**: it reads each skill's name and description first, then loads the full `SKILL.md` and `references/` files only when relevant.
+
+Trigger skills in two ways:
+
+- **Automatic** — describe a task that matches the skill's domain.
+- **Explicit** — mention the skill name directly in your prompt.
+
+| Goal | Skill(s) | Example Prompt |
+| :--- | :--- | :--- |
+| General security audit | `owasp-cheatsheets` | `Audit src/auth/login.ts using the owasp-cheatsheets skill and suggest fixes.` |
+| Access control & SQL review | `owasp-authorization`, `owasp-sql-injection-prevention` | `Review POST /api/users with owasp-authorization and owasp-sql-injection-prevention.` |
+| Dockerfile security audit | `owasp-docker-security` | `Audit this Dockerfile with owasp-docker-security and harden any issues.` |
+| Docker Compose hardening | `owasp-docker-security` | `Review docker-compose.yml with owasp-docker-security for non-root users, read-only filesystems, and secrets.` |
+| Production Node.js container | `owasp-docker-security`, `owasp-nodejs-docker` | `Create a secure multi-stage Dockerfile for this Node.js app using owasp-docker-security and owasp-nodejs-docker.` |
+| Kubernetes manifests review | `owasp-kubernetes-security` | `Check the manifests in k8s/ against owasp-kubernetes-security.` |
+| Docs & error message polish | `google-tech-writing` | `Use google-tech-writing to improve README.md and the error messages in src/api/errors.ts.` |
+
+## Installer Reference (`install.sh`)
+
+| Flag | Behavior |
 | :--- | :--- |
-| `--global` | Memasang skill ke `~/.gemini/config/skills/` *(default)*. |
-| `--project [DIR]` | Memasang skill ke `<DIR>/.agents/skills/` *(default: direktori saat ini)*. |
-| `--target <DIR>` | Memasang skill ke direktori kustom. |
-| `--all` | Memasang seluruh skill yang tersedia *(default)*. |
-| `--master-only` | Memasang hanya skill master `owasp-cheatsheets`. |
-| `--only <a,b,c>` | Memasang skill tertentu yang dipisahkan koma. Prefix `owasp-` bersifat opsional. |
-| `--list` | Menampilkan seluruh nama skill yang tersedia lalu keluar. |
-| `--force` | Menimpa direktori skill yang sudah ada. |
-| `--dry-run` | Menampilkan pratinjau perubahan tanpa menyalin atau menghapus file. |
-| `--uninstall` | Menghapus skill `owasp-*` (atau skill di `--only`) dari direktori target. |
-| `-h`, `--help` | Menampilkan pesan bantuan. |
+| `--global` | Install to `~/.gemini/config/skills/` *(default)*. |
+| `--project [DIR]` | Install to `<DIR>/.agents/skills/` *(default: current directory)*. |
+| `--target <DIR>` | Install to a custom directory. |
+| `--all` | Install every available skill *(default)*. |
+| `--master-only` | Install only the compact `owasp-cheatsheets` master skill. |
+| `--only <a,b,c>` | Install comma-separated skills (`owasp-` prefix optional). |
+| `--list` | List all available skills and exit. |
+| `--force` | Overwrite existing skill directories. |
+| `--dry-run` | Preview changes without modifying any files. |
+| `--uninstall` | Remove installed `owasp-*` skills (or skills listed in `--only`). |
+| `-h`, `--help` | Show usage information. |
 
-### Contoh Perintah Tambahan
+Common examples:
 
 ```bash
 ./install.sh --list
@@ -89,76 +112,60 @@ curl -fsSL "https://raw.githubusercontent.com/dzakwanf/cyberscurity-skill-owasp/
 ./install.sh --uninstall --project /path/to/my-app --only google-tech-writing
 ```
 
-## Cara Menggunakan Skill dan Contoh Prompt
+## Local Search & Standards Indexes
 
-Antigravity memuat skill secara bertahap (*progressive disclosure*). Agent hanya membaca nama dan deskripsi skill di awal, lalu membuka isi lengkap `SKILL.md` dan file `references/` saat relevan.
-
-Anda dapat memicu skill dengan dua cara:
-
-- **Otomatis**: Tulis tugas yang sesuai dengan deskripsi skill tanpa menyebut nama skill.
-- **Eksplisit**: Sebut nama skill di dalam prompt agar agent pasti menggunakan panduan tersebut.
-
-| Tujuan | Skill | Contoh Prompt |
-| :--- | :--- | :--- |
-| Audit umum berbagai kerentanan | `owasp-cheatsheets` | `Audit keamanan file src/auth/login.ts menggunakan skill owasp-cheatsheets dan berikan perbaikan kodenya.` |
-| Review kontrol akses dan kueri basis data | `owasp-authorization`, `owasp-sql-injection-prevention` | `Review endpoint POST /api/users menggunakan skill owasp-authorization dan owasp-sql-injection-prevention.` |
-| Audit Dockerfile dan container | `owasp-docker-security` | `Audit Dockerfile ini menggunakan skill owasp-docker-security dan perbaiki masalah keamanannya.` |
-| Hardening konfigurasi Docker Compose | `owasp-docker-security` | `Review docker-compose.yml dengan skill owasp-docker-security untuk non-root user, read-only filesystem, dan manajemen secret.` |
-| Membuat Dockerfile produksi Node.js | `owasp-docker-security`, `owasp-nodejs-docker` | `Buatkan multi-stage Dockerfile produksi untuk aplikasi Node.js ini sesuai skill owasp-docker-security dan owasp-nodejs-docker.` |
-| Mengamankan cluster Kubernetes | `owasp-kubernetes-security` | `Periksa manifest di folder k8s/ menggunakan skill owasp-kubernetes-security.` |
-| Merapikan dokumentasi dan pesan error | `google-tech-writing` | `Gunakan skill google-tech-writing untuk merapikan README.md dan pesan error di src/api/errors.ts.` |
-
-## Mencari Cheat Sheet Secara Lokal
-
-Gunakan skrip pencarian di dalam skill master `owasp-cheatsheets` untuk menemukan panduan yang relevan tanpa memuat seluruh file ke konteks:
+Search across all 146 cheat sheets without loading them into context:
 
 ```bash
 python3 .agents/skills/owasp-cheatsheets/scripts/search_cheatsheets.py "sql injection" --top 5
 ```
 
-Skill master juga menyertakan indeks standar keamanan berikut:
+The master skill includes cross-referenced indexes for major OWASP standards:
 
 - **OWASP Top 10** (`IndexTopTen.md`)
 - **Application Security Verification Standard (ASVS)** (`IndexASVS.md`)
 - **Mobile Application Security Verification Standard (MASVS)** (`IndexMASVS.md`)
 - **OWASP Proactive Controls** (`IndexProactiveControls.md`)
 
-## Struktur Repositori
+## Repository Structure
 
-| Path | Peran |
+| Path | Description |
 | :--- | :--- |
-| `install.sh` | Skrip installer untuk lokasi global, proyek, atau kustom. |
-| `README.md` | Dokumentasi utama dan katalog skill. |
-| `.agents/skills/owasp-cheatsheets/` | Skill master berisi 146 cheat sheet, indeks standar, dan skrip Python. |
-| `.agents/skills/owasp-<topik>/` | Skill mandiri per topik OWASP (`SKILL.md` dan `references/`). |
-| `.agents/skills/google-tech-writing/` | Skill penulisan teknis dari Google Developers. |
+| `install.sh` | Seamless Bash installer for global, project, and selective installs. |
+| `README.md` | Primary documentation and skill catalog. |
+| `.agents/skills/owasp-cheatsheets/` | Master skill with 146 cheat sheets, standard indexes, and Python helpers. |
+| `.agents/skills/owasp-<topic>/` | Standalone per-topic OWASP skill (`SKILL.md` + `references/`). |
+| `.agents/skills/google-tech-writing/` | Google Developers Technical Writing skill with 4 reference guides. |
 
-## Memperbarui Skill OWASP
+## Sync & Regenerate
 
-Jalankan kedua perintah berikut untuk mengunduh versi terbaru dari repositori resmi `OWASP/CheatSheetSeries` dan membangun ulang seluruh skill per topik:
+Pull the latest upstream files from `OWASP/CheatSheetSeries` and rebuild all 138 standalone skills:
 
 ```bash
 python3 .agents/skills/owasp-cheatsheets/scripts/sync_cheatsheets.py
 python3 .agents/skills/owasp-cheatsheets/scripts/generate_section_skills.py
 ```
 
-Skrip `generate_section_skills.py` memperbarui tabel katalog di bagian **Daftar 138 Skill OWASP per Topik** tanpa mengubah dokumentasi di atasnya.
+Running `generate_section_skills.py` refreshes only the catalog table below and preserves the rest of this README.
 
-## Skill Tambahan
+## Additional Skills
 
-| Nama Skill | Sumber Resmi | Cakupan Materi | Dokumentasi |
+| Skill | Source | Topics Covered | Documentation |
 | :--- | :--- | :--- | :--- |
-| `google-tech-writing` | [Google Developers Technical Writing](https://developers.google.com/tech-writing) | Technical Writing One, Technical Writing Two, Writing Helpful Error Messages, dan Tech Writing for Accessibility. | [Panduan google-tech-writing](./.agents/skills/google-tech-writing/SKILL.md) |
+| `google-tech-writing` | [Google Developers Technical Writing](https://developers.google.com/tech-writing) | Technical Writing One, Technical Writing Two, Writing Helpful Error Messages, and Tech Writing for Accessibility. | [Open google-tech-writing guide](./.agents/skills/google-tech-writing/SKILL.md) |
 
-Pasang skill `google-tech-writing` saja:
+Install `google-tech-writing` on its own:
 
 ```bash
 ./install.sh --only google-tech-writing
 ```
 
-## Daftar 138 Skill OWASP per Topik
+## OWASP Per-Topic Skill Catalog (138)
 
-Tabel berikut memuat seluruh skill OWASP mandiri yang dapat dipasang melalui opsi `--only`.
+<details>
+<summary><strong>Click to expand all 138 standalone OWASP skills</strong></summary>
+
+<br>
 
 <!-- SKILLS_TABLE_START -->
 | # | Section | Skill Name | SKILL.md | Official |
@@ -302,3 +309,12 @@ Tabel berikut memuat seluruh skill OWASP mandiri yang dapat dipasang melalui ops
 | 137 | Zero Trust Architecture | `owasp-zero-trust-architecture` | [SKILL.md](./.agents/skills/owasp-zero-trust-architecture/SKILL.md) | [web](https://cheatsheetseries.owasp.org/cheatsheets/Zero_Trust_Architecture_Cheat_Sheet.html) |
 | 138 | gRPC Security | `owasp-grpc-security` | [SKILL.md](./.agents/skills/owasp-grpc-security/SKILL.md) | [web](https://cheatsheetseries.owasp.org/cheatsheets/gRPC_Security_Cheat_Sheet.html) |
 <!-- SKILLS_TABLE_END -->
+
+</details>
+
+---
+
+## Attribution
+
+- **OWASP Cheat Sheet Series**: Content sourced from [OWASP/CheatSheetSeries](https://github.com/OWASP/CheatSheetSeries) ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/)).
+- **Google Technical Writing**: Distilled from [Google Developers Technical Writing](https://developers.google.com/tech-writing).
