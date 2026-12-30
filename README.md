@@ -1,6 +1,6 @@
 <div align="center">
 
-# OWASP Cheat Sheet Series & Google Tech Writing Skills
+# OWASP Cheat Sheet Series Skills
 
 **Production-ready [Antigravity](https://antigravity.google) skills for application security reviews, vulnerability remediation, and clear technical documentation.**
 
