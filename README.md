@@ -1,15 +1,17 @@
 <div align="center">
 
-# OWASP Cheat Sheet Series Skills
+# Antigravity Security & Writing Skills
 
-**Production-ready [Antigravity](https://antigravity.google) skills for application security reviews, vulnerability remediation, and clear technical documentation.**
+**An unofficial collection of [Antigravity](https://antigravity.google) skills for application security reviews, vulnerability remediation, and technical documentation.**
 
 [![Antigravity Skills](https://img.shields.io/badge/Antigravity_Skills-140-2563EB?style=for-the-badge)](./.agents/skills)
-[![OWASP Cheat Sheets](https://img.shields.io/badge/OWASP_Cheat_Sheets-146-0F172A?style=for-the-badge&logo=owasp&logoColor=white)](https://cheatsheetseries.owasp.org/)
-[![Google Tech Writing](https://img.shields.io/badge/Google-Tech_Writing-34A853?style=for-the-badge&logo=google&logoColor=white)](https://developers.google.com/tech-writing)
+[![Cheat Sheet Topics](https://img.shields.io/badge/Topics_Covered-146-0F172A?style=for-the-badge)](./.agents/skills/owasp-cheatsheets/references/catalog.md)
+[![Google Tech Writing](https://img.shields.io/badge/Writing_Guide-Included-34A853?style=for-the-badge)](./.agents/skills/google-tech-writing/SKILL.md)
 [![Installer](https://img.shields.io/badge/Installer-Bash_One--Liner-4B5563?style=for-the-badge&logo=gnubash&logoColor=white)](./install.sh)
 
 </div>
+
+> **Disclaimer:** This is an independent, unofficial repository. It is not affiliated with, endorsed by, or maintained by OWASP or Google.
 
 ---
 
@@ -314,7 +316,9 @@ Install `google-tech-writing` on its own:
 
 ---
 
-## Attribution
+## Attribution & Disclaimer
 
-- **OWASP Cheat Sheet Series**: Content sourced from [OWASP/CheatSheetSeries](https://github.com/OWASP/CheatSheetSeries) ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/)).
-- **Google Technical Writing**: Distilled from [Google Developers Technical Writing](https://developers.google.com/tech-writing).
+This repository is an independent community project and is not affiliated with or endorsed by OWASP or Google.
+
+- **OWASP Cheat Sheet Series**: Reference material sourced from [OWASP/CheatSheetSeries](https://github.com/OWASP/CheatSheetSeries) ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/)).
+- **Google Technical Writing**: Reference material distilled from [Google Developers Technical Writing](https://developers.google.com/tech-writing).
