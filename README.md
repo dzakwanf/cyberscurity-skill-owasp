@@ -89,6 +89,25 @@ curl -fsSL "https://raw.githubusercontent.com/dzakwanf/cyberscurity-skill-owasp/
 ./install.sh --uninstall --project /path/to/my-app --only google-tech-writing
 ```
 
+## Cara Menggunakan Skill dan Contoh Prompt
+
+Antigravity memuat skill secara bertahap (*progressive disclosure*). Agent hanya membaca nama dan deskripsi skill di awal, lalu membuka isi lengkap `SKILL.md` dan file `references/` saat relevan.
+
+Anda dapat memicu skill dengan dua cara:
+
+- **Otomatis**: Tulis tugas yang sesuai dengan deskripsi skill tanpa menyebut nama skill.
+- **Eksplisit**: Sebut nama skill di dalam prompt agar agent pasti menggunakan panduan tersebut.
+
+| Tujuan | Skill | Contoh Prompt |
+| :--- | :--- | :--- |
+| Audit umum berbagai kerentanan | `owasp-cheatsheets` | `Audit keamanan file src/auth/login.ts menggunakan skill owasp-cheatsheets dan berikan perbaikan kodenya.` |
+| Review kontrol akses dan kueri basis data | `owasp-authorization`, `owasp-sql-injection-prevention` | `Review endpoint POST /api/users menggunakan skill owasp-authorization dan owasp-sql-injection-prevention.` |
+| Audit Dockerfile dan container | `owasp-docker-security` | `Audit Dockerfile ini menggunakan skill owasp-docker-security dan perbaiki masalah keamanannya.` |
+| Hardening konfigurasi Docker Compose | `owasp-docker-security` | `Review docker-compose.yml dengan skill owasp-docker-security untuk non-root user, read-only filesystem, dan manajemen secret.` |
+| Membuat Dockerfile produksi Node.js | `owasp-docker-security`, `owasp-nodejs-docker` | `Buatkan multi-stage Dockerfile produksi untuk aplikasi Node.js ini sesuai skill owasp-docker-security dan owasp-nodejs-docker.` |
+| Mengamankan cluster Kubernetes | `owasp-kubernetes-security` | `Periksa manifest di folder k8s/ menggunakan skill owasp-kubernetes-security.` |
+| Merapikan dokumentasi dan pesan error | `google-tech-writing` | `Gunakan skill google-tech-writing untuk merapikan README.md dan pesan error di src/api/errors.ts.` |
+
 ## Mencari Cheat Sheet Secara Lokal
 
 Gunakan skrip pencarian di dalam skill master `owasp-cheatsheets` untuk menemukan panduan yang relevan tanpa memuat seluruh file ke konteks:
